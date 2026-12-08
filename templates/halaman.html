@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block judul_tab %}{{ judul }}{% endblock %}
+{% block isi %}
+<h1>{{ judul }}</h1>
+{% if catatan %}<p class="catatan">{{ catatan }}</p>{% endif %}
+
+{% if param_nama %}
+<form method="get" action="{{ request.path }}" class="card" style="margin-bottom:16px;">
+  <label>{{ param_nama|capitalize }}:</label>
+  <select name="{{ param_nama }}">
+    {% for id, label in pilihan[param_nama] %}
+    <option value="{{ id }}" {% if id == param_nilai %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Tampilkan</button>
+</form>
+{% endif %}
+
+<div class="{% if sisi %}dua-kolom{% endif %}">
+{% for b in blok %}
+  <div>
+    {% if blok|length > 1 %}<h2>{{ b.judul }}</h2>{% endif %}
+    {% if b.baris %}
+    <table class="hasil">
+      <thead><tr>{% for k in b.kolom %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in b.baris %}
+        <tr>
+          {% for c in r %}
+          <td>{% if c in entitas_detail %}<a class="detail-link" href="{{ url_for('detail_entitas', entity_id=c) }}">{{ c }}</a>{% else %}{{ c }}{% endif %}{% if bar_maks and loop.index == 2 %} <span class="bar" style="width: {{ (c|int / bar_maks * 120)|round|int }}px;"></span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Tidak ada hasil.</p>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+
+{% if jsonld %}
+<script type="application/ld+json">{{ jsonld|tojson }}</script>
+{% endif %}
+
+{% if kueri %}
+<div class="query-box">
+  <h3>SPARQL yang dijalankan</h3>
+  <pre>{{ kueri }}</pre>
+</div>
+{% endif %}
+
+{% if qid and qid != 'K11' and not sisi %}
+<p>
+  <a class="back-link" href="/bandingkan/{{ qid }}{% if param_nama %}?{{ param_nama }}={{ param_nilai }}{% endif %}">
+    Bandingkan tanpa dan dengan reasoning →
+  </a>
+</p>
+{% endif %}
+{% if sisi and daftar_kueri %}
+<div class="tautan-kecil">Kueri lain:
+  {% for q in daftar_kueri %}<a href="/bandingkan/{{ q }}">{{ q }}</a>{% endfor %}
+</div>
+{% endif %}
+<a class="back-link" href="/">← Kembali ke halaman utama</a>
+{% endblock %}

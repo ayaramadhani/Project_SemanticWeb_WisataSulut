@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block judul_tab %}Wisata Sulawesi Utara{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    .container {
+      max-width: 1100px;
+    }
+
+    table.hasil {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    table.hasil th {
+      background: #163a63;
+      color: white;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    table.hasil td {
+      padding: 9px 12px;
+      border-top: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    .dua-kolom {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .bar {
+      background: #4a90e2;
+      height: 16px;
+      border-radius: 8px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .catatan {
+      color: #4b5563;
+      margin: 4px 0 16px;
+    }
+
+    .navbar a {
+      margin-right: 14px;
+      color: #163a63;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .tautan-kecil a {
+      display: inline-block;
+      margin: 4px 8px 4px 0;
+      color: #163a63;
+    }
+
+    .detail-link {
+      color: #174a7e;
+      font-weight: 600;
+    }
+
+    .linked-list li {
+      margin: 6px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .metadata {
+      color: #526174;
+      font-size: .94rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVIGASI WEBSITE -->
+    <div class="navbar">
+      <a href="/">Beranda</a>
+      <a href="/hasil/semua">Destinasi</a>
+      <a href="/statistik">Statistik</a>
+      <a href="/kualitas">Kualitas Data</a>
+      <a href="/#rekomendasi">Rekomendasi</a>
+    </div>
+
+    <!-- KONTEN SETIAP HALAMAN -->
+    {% block isi %}
+    {% endblock %}
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block judul_tab %}
+    {{ nama }} | Wisata Sulawesi Utara
+{% endblock %}
+
+{% block isi %}
+
+<h1>{{ nama }}</h1>
+
+<p class="metadata">
+    ID entitas: <code>{{ entity_id }}</code>
+</p>
+
+{% if tipe %}
+<p>
+    <strong>Tipe:</strong> {{ tipe|join(', ') }}
+</p>
+{% endif %}
+
+
+<!-- INFORMASI ENTITAS -->
+<h2>Informasi Entitas</h2>
+
+{% if properti %}
+<table class="hasil">
+    <thead>
+        <tr>
+            <th>Properti</th>
+            <th>Nilai</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in properti %}
+        <tr>
+            <td>{{ p.property }}</td>
+            <td>{{ p.value }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<p>Belum ada properti tambahan yang dapat ditampilkan.</p>
+{% endif %}
+
+
+<!-- TAUTAN LINKED DATA -->
+<h2>Tautan Linked Data</h2>
+
+{% if tautan_linked %}
+<ul class="linked-list">
+    {% for link in tautan_linked %}
+    <li>
+        <strong>{{ link.relation }}</strong>:
+        <a
+            href="{{ link.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {{ link.url }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+
+{% else %}
+<p>
+    Belum ada tautan <code>owl:sameAs</code> atau
+    <code>rdfs:seeAlso</code> untuk entitas ini.
+</p>
+{% endif %}
+
+
+<!-- CATATAN -->
+<div class="query-box">
+    <h3>Catatan</h3>
+
+    <p>
+        Tautan di atas berasal dari pernyataan Linked Data
+        yang tersimpan di ontologi. <code>rdfs:seeAlso</code>
+        menunjukkan sumber informasi terkait, bukan pernyataan
+        bahwa dua entitas identik.
+    </p>
+</div>
+
+
+<!-- NAVIGASI KEMBALI -->
+<a class="back-link" href="/">
+    ← Kembali ke halaman utama
+</a>
+
+
+<!-- DATA TERSTRUKTUR JSON-LD -->
+<script type="application/ld+json">
+    {{ jsonld|tojson }}
+</script>
+
+{% endblock %}

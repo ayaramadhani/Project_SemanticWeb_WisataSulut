@@ -1,80 +1,176 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Starter Project Ontologi (.owl)</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <div class="container">
-    <h1>Starter Project Ontologi dan Web Semantik</h1>
-    <p class="subtitle">Versi 2 — membaca file <code>.owl</code> hasil Protégé secara langsung.</p>
 
-    <div class="info-box">
-      <strong>File ontologi aktif:</strong> <code>{{ ontology_path }}</code><br>
-      Anda dapat mengganti file contoh ini dengan file <code>.owl</code> hasil ekspor dari Protégé, asalkan namespace dan nama entitas/query disesuaikan.
-    </div>
+{% extends "base.html" %}
 
-    <div class="card-grid">
-      <div class="card">
-        <h2>Cari berdasarkan dosen</h2>
-        <form action="/lecturer" method="get">
-          <select name="name">
-            {% for item in lecturers %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Mata Kuliah</button>
-        </form>
-      </div>
+{% block isi %}
 
-      <div class="card">
-        <h2>Lihat prasyarat mata kuliah</h2>
-        <form action="/prerequisite" method="get">
-          <select name="name">
-            {% for item in courses %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Prasyarat Langsung</button>
-        </form>
-      </div>
+<!-- JUDUL DAN INFORMASI WEBSITE -->
+<h1>Web Semantik Wisata Sulawesi Utara</h1>
 
-      <div class="card" style="border: 2px solid #4a90e2; background-color: #f0f8ff;">
-        <h2>✨ Lihat prasyarat (Inferensi OWL)</h2>
-        <form action="/inferred_prerequisite" method="get">
-          <select name="name">
-            {% for item in courses %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Jalankan Reasoner & Cari</button>
-        </form>
-        <p style="font-size: 0.85em; margin-top: 10px; color: #555;">Memanfaatkan Transitive Property untuk menemukan prasyarat tidak langsung.</p>
-      </div>
+<p class="subtitle">
+  Membaca ontologi <code>{{ ontology_path }}</code>, menjalankan reasoning OWL 2 RL,
+  dan menyajikan informasi pariwisata berdasarkan hasil kueri SPARQL.
+</p>
 
-      <div class="card">
-        <h2>Lihat mata kuliah per semester</h2>
-        <form action="/semester" method="get">
-          <select name="name">
-            {% for item in semesters %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Daftar</button>
-        </form>
-      </div>
-    </div>
+<div class="info-box">
+  Graf asli: <strong>{{ jumlah_raw }}</strong> triple.
+  Setelah reasoning: <strong>{{ jumlah_inf }}</strong> triple.
+  Daftar pilihan di bawah diambil dari graf hasil reasoning.
+</div>
 
-    <div class="notes">
-      <h3>Catatan penggunaan</h3>
-      <ul>
-        <li>Project ini memakai <code>rdflib.Graph().parse("data/academic_ontology.owl")</code>.</li>
-        <li>Jika file hasil Protégé menggunakan namespace lain, ubah nilai <code>BASE</code> di <code>app.py</code>.</li>
-        <li>Jika nama class/property berbeda, sesuaikan query SPARQL dan route terkait.</li>
-      </ul>
+
+<!-- PILIHAN KUERI BERDASARKAN KRITERIA -->
+<div class="card-grid">
+
+  <!-- DESTINASI PER WILAYAH -->
+  <div class="card">
+    <h2>Destinasi per Wilayah</h2>
+
+    <form action="/hasil/destinasi" method="get">
+      <select name="wilayah">
+        {% for id, label in pilihan.wilayah %}
+        <option value="{{ id }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Lihat Destinasi</button>
+    </form>
+  </div>
+
+
+  <!-- DESTINASI PER AKTIVITAS -->
+  <div class="card">
+    <h2>Destinasi per Aktivitas</h2>
+
+    <form action="/hasil/aktivitas" method="get">
+      <select name="aktivitas">
+        {% for id, label in pilihan.aktivitas %}
+        <option value="{{ id }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Lihat Destinasi</button>
+    </form>
+  </div>
+
+
+  <!-- DAYA TARIK PER WILAYAH -->
+  <div class="card">
+    <h2>Daya Tarik per Wilayah</h2>
+
+    <form action="/hasil/daya-tarik" method="get">
+      <select name="wilayah">
+        {% for id, label in pilihan.wilayah %}
+        <option value="{{ id }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Lihat Daya Tarik</button>
+    </form>
+  </div>
+
+</div>
+
+
+<!-- REKOMENDASI DESTINASI: K11 -->
+<div class="card-grid">
+
+  <div class="card" id="rekomendasi">
+    <h2>Rekomendasi Destinasi</h2>
+
+    <p>
+      Cari destinasi wisata berdasarkan aktivitas tertentu menggunakan
+      nested <code>FILTER NOT EXISTS</code> pada graf hasil reasoning.
+    </p>
+
+    <form action="/hasil/rekomendasi" method="get">
+      <select name="aktivitas">
+        {% for id, label in pilihan.aktivitas %}
+        <option value="{{ id }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Cari Rekomendasi</button>
+    </form>
+  </div>
+
+</div>
+
+
+<!-- HALAMAN INFORMASI DAN FITUR TAMBAHAN -->
+<div class="card-grid">
+
+  <!-- HALAMAN LAIN -->
+  <div class="card">
+    <h2>Halaman Informasi</h2>
+
+    <div class="tautan-kecil">
+      {% for slug, info in halaman.items() if slug not in ['destinasi', 'aktivitas', 'daya-tarik', 'rekomendasi'] %}
+      <a href="/hasil/{{ slug }}">{{ info[1] }}</a><br>
+      {% endfor %}
+
+      <a href="/statistik">Statistik Jumlah Destinasi</a><br>
+      <a href="/kualitas">Pemeriksaan Kualitas Data</a>
     </div>
   </div>
-</body>
-</html>
+
+
+  <!-- PERBANDINGAN REASONING -->
+  <div class="card">
+    <h2>Perbandingan Sebelum dan Sesudah Reasoning</h2>
+
+    <p>
+      Bandingkan hasil kueri SPARQL pada graf asli dan graf
+      setelah penerapan reasoning OWL 2 RL.
+    </p>
+
+    <div class="tautan-kecil">
+      {% for q in ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8', 'K9', 'K10'] %}
+      <a href="/bandingkan/{{ q }}">{{ q }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+
+  <!-- JSON API -->
+  <div class="card">
+    <h2>JSON API</h2>
+
+    <p>
+      Hasil kueri juga dapat diakses melalui endpoint API
+      dalam format JSON.
+    </p>
+
+    <p><strong>Contoh endpoint:</strong></p>
+
+    <pre>/api/K1
+/api/K2?wilayah=KotaTomohon
+/api/K5?aktivitas=Snorkeling
+/api/K10
+/api/K11?aktivitas=Snorkeling
+/api/K2?wilayah=KotaTomohon&amp;reasoning=0</pre>
+
+    <p>
+      <a href="/api/K1">Coba API K1</a>
+    </p>
+  </div>
+
+</div>
+
+
+<!-- LINKED DATA DAN DETAIL ENTITAS -->
+<div class="card">
+  <h2>Linked Data dan Detail Entitas</h2>
+
+  <p>
+    Beberapa entitas memiliki tautan <code>rdfs:seeAlso</code>
+    ke sumber eksternal seperti Wikipedia atau DBpedia.
+    Klik nama entitas pada tabel hasil kueri untuk membuka
+    halaman detail dan melihat tautan eksternalnya.
+  </p>
+
+  <p>
+    <a href="/detail/Bunaken">Lihat Contoh Detail Bunaken</a>
+  </p>
+</div>
+
+{% endblock %}

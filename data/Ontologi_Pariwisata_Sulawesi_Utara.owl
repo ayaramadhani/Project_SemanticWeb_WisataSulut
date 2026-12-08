@@ -1,0 +1,1623 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#"
+     xml:base="http://www.semanticweb.org/unsrat/tourism-north-sulawesi"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDari -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDari">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <rdfs:comment xml:lang="id">Menghubungkan suatu wilayah ke wilayah induknya. Bersifat transitif; bagianDariProvinsi adalah subproperti dari bagianDari.</rdfs:comment>
+        <rdfs:label xml:lang="id">bagian dari</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDariProvinsi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDariProvinsi">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDari"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi"/>
+        <rdfs:label xml:lang="id">bagian dari provinsi</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#beradaDiWilayah -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#beradaDiWilayah">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#beradaDiWilayah"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#bagianDari"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="id">Menghubungkan destinasi wisata ke kabupaten atau kota tempat destinasi itu berada secara keseluruhan. Berbeda dari berlokasiDi, yang dipakai untuk daya tarik wisata.</rdfs:comment>
+        <rdfs:label xml:lang="id">berada di wilayah</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#berlokasiDi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#berlokasiDi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <rdfs:comment xml:lang="id">Menghubungkan daya tarik wisata ke kabupaten atau kota lokasi daya tarik itu. Dipisahkan dari beradaDiWilayah agar daya tarik tidak terbaca sebagai destinasi wisata.</rdfs:comment>
+        <rdfs:label xml:lang="id">berlokasi di</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#dikelolaOleh -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#dikelolaOleh">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#mengelolaDestinasi"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <rdfs:label xml:lang="id">dikelola oleh</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#dilakukanDi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#dilakukanDi">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menawarkanAktivitas"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:label xml:lang="id">dilakukan di</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiAksesTransportasi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiAksesTransportasi">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menujuDestinasi"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <rdfs:label xml:lang="id">memiliki akses transportasi</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiDayaTarik -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiDayaTarik">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menjadiDayaTarikDestinasi"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <rdfs:label xml:lang="id">memiliki daya tarik</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiKategori -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#memilikiKategori">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <rdfs:label xml:lang="id">memiliki kategori</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menawarkanAktivitas -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menawarkanAktivitas">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <rdfs:label xml:lang="id">menawarkan aktivitas</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#mengelolaDestinasi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#mengelolaDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:label xml:lang="id">mengelola destinasi</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menjadiDayaTarikDestinasi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menjadiDayaTarikDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:label xml:lang="id">menjadi daya tarik destinasi</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menujuDestinasi -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menujuDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:label xml:lang="id">menuju destinasi</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menyediakanFasilitas -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#menyediakanFasilitas">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <rdfs:label xml:lang="id">menyediakan fasilitas</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#alamatDestinasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#alamatDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">alamat destinasi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiDayaTarik -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiDayaTarik">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">deskripsi daya tarik</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiDestinasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">deskripsi destinasi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiKategori -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#deskripsiKategori">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">deskripsi kategori</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#jenisPengelola -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#jenisPengelola">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">jenis pengelola</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#jenisTransportasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#jenisTransportasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">jenis transportasi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#kodeWilayah -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#kodeWilayah">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">kode wilayah</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#latitude -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#latitude">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="id">latitude</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#longitude -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#longitude">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="id">longitude</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaAksesTransportasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaAksesTransportasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama akses transportasi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaAktivitas -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaAktivitas">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama aktivitas</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaDayaTarik -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaDayaTarik">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama daya tarik</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaDestinasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaDestinasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama destinasi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaFasilitas -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaFasilitas">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama fasilitas</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaKategori -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaKategori">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama kategori</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaPengelola -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaPengelola">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama pengelola</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaWilayah -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#namaWilayah">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">nama wilayah</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#statusOperasional -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#statusOperasional">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="id">status operasional</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#websiteResmi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#websiteResmi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:label xml:lang="id">website resmi</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi">
+        <rdfs:label xml:lang="id">Akses Transportasi</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata">
+        <rdfs:label xml:lang="id">Aktivitas Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauWisata">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <rdfs:label xml:lang="id">Danau Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata">
+        <rdfs:label xml:lang="id">Daya Tarik Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBuatan"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBudaya"/>
+        <rdfs:label xml:lang="id">Destinasi Alam</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBuatan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBuatan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBudaya"/>
+        <rdfs:label xml:lang="id">Destinasi Buatan</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBudaya -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBudaya">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata"/>
+        <rdfs:label xml:lang="id">Destinasi Budaya</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiWisata">
+        <rdfs:label xml:lang="id">Destinasi Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata">
+        <rdfs:label xml:lang="id">Fasilitas Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungWisata">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <rdfs:label xml:lang="id">Gunung Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi"/>
+        <rdfs:label xml:lang="id">Kabupaten/Kota</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata">
+        <rdfs:label xml:lang="id">Kategori Wisata</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi"/>
+        <rdfs:label xml:lang="id">Kecamatan</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi">
+        <rdfs:label xml:lang="id">Pengelola Destinasi</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif"/>
+        <rdfs:label xml:lang="id">Provinsi</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WilayahAdministratif">
+        <rdfs:label xml:lang="id">Wilayah Administratif</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AirPanasBelerangBukitKasih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AirPanasBelerangBukitKasih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa"/>
+        <deskripsiDayaTarik>Sumber air panas belerang di sekitar kawasan Bukit Kasih yang dipakai untuk berendam.</deskripsiDayaTarik>
+        <namaDayaTarik>Mata air panas belerang</namaDayaTarik>
+        <rdfs:label xml:lang="id">Mata air panas belerang</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Area Parkir</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Area Parkir</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata yang memanfaatkan laut, pantai, dan pulau kecil sebagai daya tarik utama.</deskripsiKategori>
+        <namaKategori>Wisata Bahari</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Bahari</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berenang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berenang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Berenang</namaAktivitas>
+        <rdfs:label xml:lang="id">Berenang</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berfoto -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berfoto">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Berfoto</namaAktivitas>
+        <rdfs:label xml:lang="id">Berfoto</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#BiotaBawahLautSelatLembeh -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#BiotaBawahLautSelatLembeh">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung"/>
+        <deskripsiDayaTarik>Keanekaragaman biota bawah laut yang menjadi objek penyelaman dan fotografi bawah laut.</deskripsiDayaTarik>
+        <namaDayaTarik>Biota bawah laut Selat Lembeh</namaDayaTarik>
+        <rdfs:label xml:lang="id">Biota bawah laut Selat Lembeh</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Budaya -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Budaya">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata yang menonjolkan tradisi, adat, seni, dan warisan budaya masyarakat setempat.</deskripsiKategori>
+        <namaKategori>Wisata Budaya</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Budaya</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#BukitKasih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#BukitKasih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBudaya"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanKawangkoanBarat"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBukitKasihSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AirPanasBelerangBukitKasih"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#RumahIbadahBukitKasih"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Religi"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PemandianAirPanas"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ziarah"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Toilet"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan"/>
+        <alamatDestinasi>Desa Kanonang, Kecamatan Kawangkoan Barat, Kabupaten Minahasa, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Kawasan wisata religi di Desa Kanonang, Kabupaten Minahasa, dengan rumah ibadah dari beberapa agama.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.200</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.765</longitude>
+        <namaDestinasi>Bukit Kasih</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://minahasa.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Status operasional, fasilitas, pengelola, dan situs (beranda pemda) perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Bukit Kasih</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunakenKepulauan"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBunakenSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KapalWisata"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiLaut"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PenyuLaut"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#TerumbuKarangBunaken"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Selam"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Menyelam"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Snorkeling"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PusatInformasi"/>
+        <alamatDestinasi>Kelurahan Bunaken, Kecamatan Bunaken Kepulauan, Kota Manado, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Pulau dan kawasan perairan di Teluk Manado yang dikenal dengan terumbu karang dan titik penyelaman.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.617</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.765</longitude>
+        <namaDestinasi>Bunaken</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://ksdae.kehutanan.go.id/kawasan-konservasi/100245038/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Kota Manado kini diturunkan lewat KecamatanBunakenKepulauan (property chain), tidak lagi diisi langsung. Status operasional perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Bunaken</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Bunaken_National_Park"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Bunaken_National_Park"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Danau -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Danau">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata dengan danau sebagai daya tarik utama.</deskripsiKategori>
+        <namaKategori>Wisata Danau</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Danau</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauLinow -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauLinow">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauWisata"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonSelatan"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauLinowSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeunikanWarnaAirDanauLinow"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Danau"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WisataAlam"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Penginapan"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Toilet"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan"/>
+        <alamatDestinasi>Kelurahan Lahendong, Kecamatan Tomohon Selatan, Kota Tomohon, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Danau di Tomohon yang dikenal dengan warna air yang berubah dan kandungan belerang.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.283</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.850</longitude>
+        <namaDestinasi>Danau Linow</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://tomohonkota.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Status operasional, fasilitas, pengelola, dan situs (beranda pemda) perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Danau Linow</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Lake_Linow"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Lake_Linow"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauTondano -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauTondano">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauWisata"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauTondanoSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PanoramaDanauTondano"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Danau"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WisataAlam"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan"/>
+        <alamatDestinasi>Kabupaten Minahasa, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Salah satu danau terbesar di Sulawesi Utara yang berada di Kabupaten Minahasa.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.225</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.900</longitude>
+        <namaDestinasi>Danau Tondano</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://minahasa.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat mengikuti titik pusat di Wikipedia (Lake Tondano). Danau melintasi beberapa kecamatan, sehingga lokasinya dibiarkan di tingkat kabupaten. Data lain perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Danau Tondano</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Lake_Tondano"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Lake_Tondano"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Dermaga</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Dermaga</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ekowisata -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ekowisata">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata alam yang bertanggung jawab dengan memperhatikan pelestarian lingkungan dan edukasi pengunjung.</deskripsiKategori>
+        <namaKategori>Ekowisata</namaKategori>
+        <rdfs:label xml:lang="id">Ekowisata</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FotografiBawahLaut -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FotografiBawahLaut">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Fotografi Bawah Laut</namaAktivitas>
+        <rdfs:label xml:lang="id">Fotografi Bawah Laut</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungMahawu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungMahawu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungWisata"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonTimur"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaGunungMahawuSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KawahGunungMahawu"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Pegunungan"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WisataAlam"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan"/>
+        <alamatDestinasi>Kelurahan Rurukan, Kecamatan Tomohon Timur, Kota Tomohon, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Gunung berapi di Tomohon dengan kawah yang dapat dikunjungi wisatawan.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.350</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.867</longitude>
+        <namaDestinasi>Gunung Mahawu</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://tomohonkota.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Status operasional, fasilitas, pengelola, dan situs (beranda pemda) perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Gunung Mahawu</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Mount_Mahawu"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Mount_Mahawu"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#HutanMangrovePantaiMolas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#HutanMangrovePantaiMolas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiMolas"/>
+        <deskripsiDayaTarik>Vegetasi mangrove di pesisir Pantai Molas.</deskripsiDayaTarik>
+        <namaDayaTarik>Hutan mangrove Pantai Molas</namaDayaTarik>
+        <rdfs:label xml:lang="id">Hutan mangrove Pantai Molas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <bagianDariProvinsi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara"/>
+        <kodeWilayah>71.02</kodeWilayah>
+        <namaWilayah>Kabupaten Minahasa</namaWilayah>
+        <rdfs:label xml:lang="id">Kabupaten Minahasa</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Minahasa_Regency"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Minahasa_Regency"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <bagianDariProvinsi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara"/>
+        <kodeWilayah>71.06</kodeWilayah>
+        <namaWilayah>Kabupaten Minahasa Utara</namaWilayah>
+        <rdfs:label xml:lang="id">Kabupaten Minahasa Utara</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/North_Minahasa_Regency"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/North_Minahasa_Regency"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KapalWisata -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KapalWisata">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken"/>
+        <jenisTransportasi>Transportasi laut</jenisTransportasi>
+        <namaAksesTransportasi>Kapal Wisata</namaAksesTransportasi>
+        <rdfs:label xml:lang="id">Kapal Wisata</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KawahGunungMahawu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KawahGunungMahawu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungMahawu"/>
+        <deskripsiDayaTarik>Kawah Gunung Mahawu sebagai objek kunjungan wisata.</deskripsiDayaTarik>
+        <namaDayaTarik>Kawah Gunung Mahawu</namaDayaTarik>
+        <rdfs:label xml:lang="id">Kawah Gunung Mahawu</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiLaut -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiLaut">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken"/>
+        <deskripsiDayaTarik>Beragam jenis biota laut yang dapat dijumpai di perairan Bunaken.</deskripsiDayaTarik>
+        <namaDayaTarik>Keanekaragaman Hayati Laut</namaDayaTarik>
+        <rdfs:label xml:lang="id">Keanekaragaman Hayati Laut</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiTangkoko -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiTangkoko">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Tangkoko"/>
+        <deskripsiDayaTarik>Satwa liar dan kekayaan hayati kawasan cagar alam Tangkoko.</deskripsiDayaTarik>
+        <namaDayaTarik>Satwa liar dan keanekaragaman hayati</namaDayaTarik>
+        <rdfs:label xml:lang="id">Satwa liar dan keanekaragaman hayati</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunaken -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunaken">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <kodeWilayah>71.71.01</kodeWilayah>
+        <namaWilayah>Kecamatan Bunaken</namaWilayah>
+        <rdfs:comment xml:lang="id">Kecamatan Bunaken adalah kecamatan daratan (pusat di Molas). Pulau Bunaken berada di Kecamatan Bunaken Kepulauan (71.71.10). Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Bunaken</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunakenKepulauan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunakenKepulauan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <kodeWilayah>71.71.10</kodeWilayah>
+        <namaWilayah>Kecamatan Bunaken Kepulauan</namaWilayah>
+        <rdfs:comment xml:lang="id">Mencakup Pulau Bunaken, Siladen, dan Manado Tua (Kelurahan Bunaken, kode pos 95246). Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Bunaken Kepulauan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanKawangkoanBarat -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanKawangkoanBarat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa"/>
+        <kodeWilayah>71.02.22</kodeWilayah>
+        <namaWilayah>Kecamatan Kawangkoan Barat</namaWilayah>
+        <rdfs:comment xml:lang="id">Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Kawangkoan Barat</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanRanowulu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanRanowulu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung"/>
+        <kodeWilayah>71.72.03</kodeWilayah>
+        <namaWilayah>Kecamatan Ranowulu</namaWilayah>
+        <rdfs:comment xml:lang="id">Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Ranowulu</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonSelatan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonSelatan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon"/>
+        <kodeWilayah>71.73.01</kodeWilayah>
+        <namaWilayah>Kecamatan Tomohon Selatan</namaWilayah>
+        <rdfs:comment xml:lang="id">Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Tomohon Selatan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonTimur -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanTomohonTimur">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Kecamatan"/>
+        <bagianDari rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon"/>
+        <kodeWilayah>71.73.05</kodeWilayah>
+        <namaWilayah>Kecamatan Tomohon Timur</namaWilayah>
+        <rdfs:comment xml:lang="id">Kode Kemendagri dari Wikipedia/BPS (mengacu Permendagri); cocokkan dengan Kepmendagri 100.1.1-6117 Tahun 2022.</rdfs:comment>
+        <rdfs:label xml:lang="id">Kecamatan Tomohon Timur</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauLinow"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauTondano"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#GunungMahawu"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Likupang"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiMolas"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Tangkoko"/>
+        <jenisTransportasi>Transportasi darat</jenisTransportasi>
+        <namaAksesTransportasi>Kendaraan Darat</namaAksesTransportasi>
+        <rdfs:label xml:lang="id">Kendaraan Darat</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeunikanWarnaAirDanauLinow -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeunikanWarnaAirDanauLinow">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon"/>
+        <deskripsiDayaTarik>Danau dengan warna air yang berubah-ubah akibat kandungan belerang.</deskripsiDayaTarik>
+        <namaDayaTarik>Warna air danau yang berubah</namaDayaTarik>
+        <rdfs:label xml:lang="id">Warna air danau yang berubah</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Konservasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Konservasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata di kawasan yang dilindungi dengan tujuan pelestarian satwa, tumbuhan, dan ekosistem.</deskripsiKategori>
+        <namaKategori>Wisata Konservasi</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Konservasi</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <bagianDariProvinsi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara"/>
+        <kodeWilayah>71.72</kodeWilayah>
+        <namaWilayah>Kota Bitung</namaWilayah>
+        <rdfs:label xml:lang="id">Kota Bitung</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Bitung"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Bitung"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <bagianDariProvinsi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara"/>
+        <kodeWilayah>71.71</kodeWilayah>
+        <namaWilayah>Kota Manado</namaWilayah>
+        <rdfs:label xml:lang="id">Kota Manado</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Manado"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Manado"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaTomohon">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenKota"/>
+        <bagianDariProvinsi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara"/>
+        <kodeWilayah>71.73</kodeWilayah>
+        <namaWilayah>Kota Tomohon</namaWilayah>
+        <rdfs:label xml:lang="id">Kota Tomohon</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Tomohon"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Tomohon"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Likupang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Likupang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaLikupangSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiLikupang"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berenang"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Snorkeling"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga"/>
+        <alamatDestinasi>Kabupaten Minahasa Utara, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Kawasan pesisir di Minahasa Utara yang dikenal dengan pantai dan potensi wisata bahari.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.683</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">125.050</longitude>
+        <namaDestinasi>Likupang</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://minutkab.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Status operasional dan situs (beranda pemda) perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Likupang</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Menyelam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Menyelam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Menyelam</namaAktivitas>
+        <rdfs:label xml:lang="id">Menyelam</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#MonumenYesusMemberkati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#MonumenYesusMemberkati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiBuatan"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaMonumenYesusMemberkatiSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PatungYesusMemberkati"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Religi"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berfoto"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ziarah"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AreaParkir"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Toilet"/>
+        <alamatDestinasi>Jalan Ring Road Trans Sulawesi, Kota Manado, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Monumen patung Yesus di kompleks CitraLand Manado yang menjadi tujuan wisata religi</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.430</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.800</longitude>
+        <namaDestinasi>Monumen Yesus Memberkati</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://manadokota.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Kecamatan belum diverifikasi sehingga dibiarkan di tingkat kota. Data lain perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Monumen Yesus Memberkati</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Christ_Blessing"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Christ_Blessing"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PadangLamunPantaiMolas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PadangLamunPantaiMolas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiMolas"/>
+        <deskripsiDayaTarik>Padang lamun di pesisir Pantai Molas.</deskripsiDayaTarik>
+        <namaDayaTarik>Padang lamun Pantai Molas</namaDayaTarik>
+        <rdfs:label xml:lang="id">Padang lamun Pantai Molas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PanoramaDanauTondano -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PanoramaDanauTondano">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DanauTondano"/>
+        <deskripsiDayaTarik>Pemandangan hamparan Danau Tondano dan lanskap sekitarnya.</deskripsiDayaTarik>
+        <namaDayaTarik>Panorama Danau Tondano</namaDayaTarik>
+        <rdfs:label xml:lang="id">Panorama Danau Tondano</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiDanBahariPulauBangka -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiDanBahariPulauBangka">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara"/>
+        <deskripsiDayaTarik>Potensi wisata pantai dan bahari di Pulau Bangka.</deskripsiDayaTarik>
+        <namaDayaTarik>Pantai dan perairan Pulau Bangka</namaDayaTarik>
+        <rdfs:label xml:lang="id">Pantai dan perairan Pulau Bangka</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiLikupang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiLikupang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Likupang"/>
+        <deskripsiDayaTarik>Garis pantai berpasir putih di kawasan Likupang.</deskripsiDayaTarik>
+        <namaDayaTarik>Pantai dan pasir putih</namaDayaTarik>
+        <rdfs:label xml:lang="id">Pantai dan pasir putih</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiMolas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiMolas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanBunaken"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPantaiMolasSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#HutanMangrovePantaiMolas"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PadangLamunPantaiMolas"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berenang"/>
+        <alamatDestinasi>Kelurahan Molas, Kecamatan Bunaken, Kota Manado, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Kawasan pantai di Kelurahan Molas, Kecamatan Bunaken, Kota Manado, dengan ekosistem pesisir seperti mangrove dan padang lamun.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.535</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">124.828</longitude>
+        <namaDestinasi>Pantai Molas</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://manadokota.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Kelurahan Molas adalah ibu kota Kecamatan Bunaken (Perda Kota Manado No. 2 Tahun 2012). Koordinat perkiraan, mengacu titik survei perairan Molas (verifikasi di Google Maps). Status operasional dan pengelola belum diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pantai Molas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PatungYesusMemberkati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PatungYesusMemberkati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <deskripsiDayaTarik>Monumen patung Yesus di kompleks CitraLand Manado sebagai objek kunjungan.</deskripsiDayaTarik>
+        <namaDayaTarik>Patung Yesus Memberkati</namaDayaTarik>
+        <rdfs:label xml:lang="id">Patung Yesus Memberkati</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Pegunungan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Pegunungan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata dengan gunung, kawah, atau dataran tinggi sebagai daya tarik utama.</deskripsiKategori>
+        <namaKategori>Wisata Pegunungan</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Pegunungan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PemandianAirPanas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PemandianAirPanas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Pemandian Air Panas</namaAktivitas>
+        <rdfs:label xml:lang="id">Pemandian Air Panas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengamatanSatwa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengamatanSatwa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Pengamatan Satwa</namaAktivitas>
+        <rdfs:label xml:lang="id">Pengamatan Satwa</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBukitKasihSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBukitKasihSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Bukit Kasih (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Bukit Kasih (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBunakenSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaBunakenSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Bunaken (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Bunaken (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauLinowSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauLinowSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Danau Linow (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Danau Linow (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauTondanoSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDanauTondanoSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Danau Tondano (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Danau Tondano (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaGunungMahawuSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaGunungMahawuSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Gunung Mahawu (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Gunung Mahawu (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaLikupangSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaLikupangSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Likupang (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Likupang (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaMonumenYesusMemberkatiSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaMonumenYesusMemberkatiSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Monumen Yesus Memberkati (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Monumen Yesus Memberkati (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPantaiMolasSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPantaiMolasSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Pantai Molas (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Pantai Molas (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPulauBangkaSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPulauBangkaSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Pulau Bangka (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Pulau Bangka (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaSelatLembehSimulasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaSelatLembehSimulasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Belum diverifikasi (simulasi)</jenisPengelola>
+        <namaPengelola>Pengelola Selat Lembeh (Simulasi)</namaPengelola>
+        <rdfs:comment>DATA SIMULASI. Bukan nama instansi resmi; ganti setelah ada sumber.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pengelola Selat Lembeh (Simulasi)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaTangkokoBKSDA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaTangkokoBKSDA">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaDestinasi"/>
+        <jenisPengelola>Unit pelaksana teknis pemerintah pusat</jenisPengelola>
+        <namaPengelola>Balai Konservasi Sumber Daya Alam (BKSDA) Sulawesi Utara</namaPengelola>
+        <rdfs:comment xml:lang="id">Instansi pengelola Cagar Alam dan Taman Wisata Alam Tangkoko menurut pemberitaan Mongabay; cocokkan dengan situs resmi.</rdfs:comment>
+        <rdfs:label xml:lang="id">BKSDA Sulawesi Utara</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Penginapan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Penginapan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Penginapan</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Penginapan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PenyuLaut -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PenyuLaut">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken"/>
+        <deskripsiDayaTarik>Penyu yang dapat dijumpai di perairan Bunaken.</deskripsiDayaTarik>
+        <namaDayaTarik>Penyu laut</namaDayaTarik>
+        <rdfs:label xml:lang="id">Penyu laut</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PerahuWisata -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PerahuWisata">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AksesTransportasi"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PulauBangka"/>
+        <menujuDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SelatLembeh"/>
+        <jenisTransportasi>Transportasi laut</jenisTransportasi>
+        <namaAksesTransportasi>Perahu Wisata</namaAksesTransportasi>
+        <rdfs:label xml:lang="id">Perahu Wisata</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PulauBangka -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PulauBangka">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasaUtara"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaPulauBangkaSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PerahuWisata"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PantaiDanBahariPulauBangka"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Berenang"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Snorkeling"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Penginapan"/>
+        <alamatDestinasi>Kabupaten Minahasa Utara, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Pulau di Kabupaten Minahasa Utara dengan potensi wisata pantai dan bahari.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.760</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">125.140</longitude>
+        <namaDestinasi>Pulau Bangka</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://minutkab.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Kecamatan belum diverifikasi sehingga dibiarkan di tingkat kabupaten. Data lain perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pulau Bangka</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PusatInformasi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PusatInformasi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Pusat Informasi</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Pusat Informasi</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Religi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Religi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata yang berfokus pada tempat ibadah dan simbol keagamaan.</deskripsiKategori>
+        <namaKategori>Wisata Religi</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Religi</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#RumahIbadahBukitKasih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#RumahIbadahBukitKasih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KabupatenMinahasa"/>
+        <deskripsiDayaTarik>Kompleks rumah ibadah dari beberapa agama di kawasan Bukit Kasih.</deskripsiDayaTarik>
+        <namaDayaTarik>Rumah ibadah lima agama</namaDayaTarik>
+        <rdfs:label xml:lang="id">Rumah ibadah lima agama</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Selam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Selam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KategoriWisata"/>
+        <deskripsiKategori>Wisata yang berfokus pada kegiatan menyelam untuk menikmati ekosistem bawah laut.</deskripsiKategori>
+        <namaKategori>Wisata Selam</namaKategori>
+        <rdfs:label xml:lang="id">Wisata Selam</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SelatLembeh -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SelatLembeh">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaBitung"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaSelatLembehSimulasi"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PerahuWisata"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#BiotaBawahLautSelatLembeh"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bahari"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Selam"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FotografiBawahLaut"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Dermaga"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Penginapan"/>
+        <alamatDestinasi>Kota Bitung, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Selat antara daratan Bitung dan Pulau Lembeh yang dikenal sebagai lokasi penyelaman dan pengamatan biota laut.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.450</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">125.222</longitude>
+        <namaDestinasi>Selat Lembeh</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://bitungkota.go.id/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat mengikuti titik di Wikipedia (Lembeh Strait). Selat berada di antara beberapa wilayah, sehingga lokasinya dibiarkan di tingkat kota. Data lain perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Selat Lembeh</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Lembeh_Strait"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/Lembeh_Strait"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Snorkeling -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Snorkeling">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Snorkeling</namaAktivitas>
+        <rdfs:label xml:lang="id">Snorkeling</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#SulawesiUtara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Provinsi"/>
+        <kodeWilayah>71</kodeWilayah>
+        <namaWilayah>Sulawesi Utara</namaWilayah>
+        <rdfs:label xml:lang="id">Sulawesi Utara</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/North_Sulawesi"/>
+        <rdfs:seeAlso rdf:resource="https://en.wikipedia.org/wiki/North_Sulawesi"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Tangkoko -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Tangkoko">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DestinasiAlam"/>
+        <beradaDiWilayah rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KecamatanRanowulu"/>
+        <dikelolaOleh rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengelolaTangkokoBKSDA"/>
+        <memilikiAksesTransportasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KendaraanDarat"/>
+        <memilikiDayaTarik rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KeanekaragamanHayatiTangkoko"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ekowisata"/>
+        <memilikiKategori rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Konservasi"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PengamatanSatwa"/>
+        <menawarkanAktivitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Trekking"/>
+        <menyediakanFasilitas rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#PusatInformasi"/>
+        <alamatDestinasi>Kelurahan Batuputih, Kecamatan Ranowulu, Kota Bitung, Sulawesi Utara</alamatDestinasi>
+        <deskripsiDestinasi>Kawasan cagar alam di Bitung yang menjadi habitat satwa liar, antara lain yaki dan tarsius.</deskripsiDestinasi>
+        <latitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.517</latitude>
+        <longitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">125.183</longitude>
+        <namaDestinasi>Tangkoko</namaDestinasi>
+        <statusOperasional>Beroperasi</statusOperasional>
+        <websiteResmi rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://ksdae.kehutanan.go.id/balai-ksda-tn/balai-ksda-sulawesi-utara/</websiteResmi>
+        <rdfs:comment xml:lang="id">Koordinat perkiraan (verifikasi di Google Maps). Kelurahan Batuputih Atas tercatat di Kecamatan Ranowulu pada Permendagri 58/2015; Bitung Utara adalah nama lama kecamatan ini (diganti 2001). Status operasional perlu diverifikasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Tangkoko</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://www.indonesia.travel/id-id/destination/sulawesi/north-sulawesi/tangkoko-nature-reserve/"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#TerumbuKarangBunaken -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#TerumbuKarangBunaken">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#DayaTarikWisata"/>
+        <berlokasiDi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#KotaManado"/>
+        <menjadiDayaTarikDestinasi rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Bunaken"/>
+        <deskripsiDayaTarik>Ekosistem terumbu karang di perairan Bunaken yang menjadi objek utama penyelaman dan snorkeling.</deskripsiDayaTarik>
+        <namaDayaTarik>Terumbu Karang</namaDayaTarik>
+        <rdfs:label xml:lang="id">Terumbu Karang</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Toilet -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Toilet">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Toilet</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Toilet</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Trekking -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Trekking">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Trekking</namaAktivitas>
+        <rdfs:label xml:lang="id">Trekking</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WarungMakan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#FasilitasWisata"/>
+        <namaFasilitas>Warung Makan</namaFasilitas>
+        <rdfs:comment>DATA SIMULASI untuk demonstrasi.</rdfs:comment>
+        <rdfs:label xml:lang="id">Warung Makan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WisataAlam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#WisataAlam">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Wisata Alam</namaAktivitas>
+        <rdfs:label xml:lang="id">Wisata Alam</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ziarah -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#Ziarah">
+        <rdf:type rdf:resource="http://www.semanticweb.org/unsrat/tourism-north-sulawesi#AktivitasWisata"/>
+        <namaAktivitas>Ziarah</namaAktivitas>
+        <rdfs:label xml:lang="id">Ziarah</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
