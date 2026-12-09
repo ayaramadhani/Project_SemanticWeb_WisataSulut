@@ -396,7 +396,7 @@ Contoh bentuk respons (angka dan baris hanya ilustrasi format; hasil aktual meng
 
 ## 11. Video Demo
 
-> **Tautan video demo (maksimal 5 menit):** [ISI TAUTAN VIDEO DEMO DI SINI](https://example.com)
+> **Tautan video demo (maksimal 5 menit):** [ISI TAUTAN VIDEO DEMO DI SINI](https://drive.google.com/drive/folders/1nBj_1Ja4EST1WLHiAzp49wfj3asCtfBE?usp=sharing)
 
 ## 12. Sumber dan Pengakuan
 
